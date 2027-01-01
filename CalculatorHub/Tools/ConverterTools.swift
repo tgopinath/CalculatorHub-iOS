@@ -182,7 +182,7 @@ private struct CurrencyPicker: View {
                 Button { onPick(code) } label: {
                     HStack {
                         VStack(alignment: .leading) {
-                            Text(code).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                            Text(verbatim: code).font(.body.weight(.semibold)).foregroundStyle(.primary)
                             Text(table.names[code] ?? "").font(.footnote).foregroundStyle(.secondary)
                         }
                         Spacer()

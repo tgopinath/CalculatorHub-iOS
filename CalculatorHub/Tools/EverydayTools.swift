@@ -131,7 +131,7 @@ struct ElectricityView: View {
                     ForEach(profiles) { t in
                         Button { load(t) } label: {
                             VStack(alignment: .leading) {
-                                Text(t.name).foregroundStyle(.primary)
+                                Text(verbatim: t.name).foregroundStyle(.primary)
                                 Text("\(SlabCodec.decode(t.slabs).count) slabs · fixed \(rs(NumberFormats.parse(t.fixedCharge) ?? 0))").font(.footnote).foregroundStyle(.secondary)
                             }
                         }

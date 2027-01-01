@@ -11,6 +11,7 @@ struct CalculatorHubApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .localized()
                 .environment(settings)
                 .environment(rates)
                 .preferredColorScheme(settings.theme == .system ? nil : (settings.theme == .dark ? .dark : .light))
@@ -251,6 +252,7 @@ struct SettingsView: View {
         @Bindable var settings = settings
         Form {
             Section("Display") {
+                LanguagePicker()
                 Picker("Appearance", selection: $settings.theme) {
                     ForEach(ThemeMode.allCases) { Text($0.label).tag($0) }
                 }

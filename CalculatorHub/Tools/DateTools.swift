@@ -21,7 +21,7 @@ private struct ClockPicker: View {
             get: { Calendar.current.date(bySettingHour: time.hour, minute: time.minute, second: 0, of: Date()) ?? Date() },
             set: { let c = Calendar.current.dateComponents([.hour, .minute], from: $0); time = ClockTime(c.hour ?? 0, c.minute ?? 0) }),
                    displayedComponents: .hourAndMinute)
-            .environment(\.locale, Locale(identifier: use24h ? "en_GB" : "en_US"))
+            .environment(\.locale, Lang.locale(use24h: use24h))
     }
 }
 
@@ -93,7 +93,7 @@ struct AgeView: View {
                                 dob = d; asOf = .today(); submitted = true
                             } label: {
                                 VStack(alignment: .leading) {
-                                    Text(pr.name).foregroundStyle(.primary)
+                                    Text(verbatim: pr.name).foregroundStyle(.primary)
                                     Text(formatDate(d) + (a.map { " · \($0.years) yrs · birthday in \(plural($0.daysToNextBirthday, "day"))" } ?? ""))
                                         .font(.footnote).foregroundStyle(.secondary)
                                 }
